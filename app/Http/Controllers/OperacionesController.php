@@ -6,52 +6,126 @@ use Illuminate\Http\Request;
 
 class OperacionesController extends Controller
 {
-
-
-
-    public function multiplicacion($num1, $num2)
+    public function frm_sumar()
     {
-
-        $resultado = $num1 * $num2;
-
-        return "El resultado de la multiplicacion es: " . $resultado;
+        return view('frm_sumar');
     }
 
-    public function division($num1, $num2)
+    public function sumar(Request $request)
     {
+        $numero1 = $request->numero1;
+        $numero2 = $request->numero2;
 
-        $resultado = $num1 / $num2;
+        $resultado = $numero1 + $numero2;
 
-        return "El resultado de la division es: " . $resultado;
+        return $resultado;
     }
 
-     public function cuadratica($a, $b, $c)
+    public function frm_restar()
     {
-
-       $discriminante = ($b * $b) - (4 * $a * $c);
-
-    $x1 = (-$b + sqrt($discriminante)) / (2 * $a);
-    $x2 = (-$b - sqrt($discriminante)) / (2 * $a);
-
-    return "Las soluciones son: x1 = $x1 y x2 = $x2";
+        return view('frm_restar');
     }
 
-    public function areaTriangulo($base, $altura)
+    public function restar(Request $request)
     {
-         $area = ($base * $altura) / 2;
-    return "El área del triángulo es: " . $area;
-    
+        $numero1 = $request->numero1;
+        $numero2 = $request->numero2;
+
+        $resultado = $numero1 - $numero2;
+
+        return $resultado;
     }
 
-    public function areaCirculo($radio)
+    public function frm_multiplicar()
     {
-    $area = pi() * ($radio * $radio);
-    return "El área del círculo con radio $radio es: " . $area;
+        return view('frm_multiplicar');
     }
 
-    public function factorial($numero)
-   {
-    
+    public function multiplicar(Request $request)
+    {
+        $numero1 = $request->numero1;
+        $numero2 = $request->numero2;
+
+        $resultado = $numero1 * $numero2;
+
+        return $resultado;
+    }
+
+    public function frm_dividir()
+    {
+        return view('frm_dividir');
+    }
+
+    public function dividir(Request $request)
+    {
+        $numero1 = $request->numero1;
+        $numero2 = $request->numero2;
+
+        $resultado = $numero1 / $numero2;
+
+        return $resultado;
+    }
+
+    public function frm_cuadratica()
+    {
+        return view('frm_cuadratica');
+    }
+
+    public function cuadratica(Request $request)
+    {
+        $a = $request->a;
+        $b = $request->b;
+        $c = $request->c;
+
+        $discriminante = ($b * $b) - (4 * $a * $c);
+
+        $x1 = (-$b + sqrt($discriminante)) / (2 * $a);
+        $x2 = (-$b - sqrt($discriminante)) / (2 * $a);
+
+        $resultado = "Las soluciones son: x1 = $x1 y x2 = $x2";
+
+        return $resultado;
+    }
+
+
+    public function frm_triangulo()
+{
+    return view('frm_triangulo');
+}
+
+    public function triangulo(Request $request)
+{
+    $base = $request->base;
+    $altura = $request->altura;
+
+    $resultado = ($base * $altura) / 2;
+
+    return "El área del triángulo es: $resultado";
+}
+
+    public function frm_areaCirculo()
+{
+    return view('frm_areaCirculo');
+}
+
+    public function areaCirculo(Request $request)
+{
+    $radio = $request->radio;
+
+    $resultado = pi() * ($radio * $radio);
+
+    return "El área del círculo con radio $radio es: $resultado";
+}
+
+
+public function frm_factorial()
+{
+    return view('frm_factorial');
+}
+
+public function factorial(Request $request)
+{
+    $numero = $request->numero;
 
     $resultado = 1;
 
@@ -59,27 +133,52 @@ class OperacionesController extends Controller
         $resultado *= $i;
     }
 
-    return "El factorial de $numero es: " . $resultado;
-    } 
+    return "El factorial de $numero es: $resultado";
+}
 
-    public function esPrimo($numero)
+
+public function frm_primo()
 {
-    if ($numero <= 1) {
-        return "El número $numero no es primo.";
-    }
+    return view('frm_primo');
+}
 
-    for ($i = 2; $i <= sqrt($numero); $i++) {
-        if ($numero % $i == 0) {
-            return "El número $numero no es primo.";
+public function primo(Request $request)
+{
+    $numero = $request->numero;
+    $esPrimo = true;
+
+    if ($numero <= 1) {
+        $esPrimo = false;
+    } else {
+        for ($i = 2; $i <= sqrt($numero); $i++) {
+            if ($numero % $i == 0) {
+                $esPrimo = false;
+                break;
+            }
         }
     }
 
-    return "El número $numero es primo.";
+    if ($esPrimo) {
+        $resultado = "El número $numero es primo.";
+    } else {
+        $resultado = "El número $numero no es primo.";
+    }
+
+    return $resultado;
 }
 
-public function sonAmigos($num1, $num2)
+
+public function frm_amigos()
 {
-    
+    return view('frm_amigos');
+}
+
+public function amigos(Request $request)
+{
+    $num1 = $request->num1;
+    $num2 = $request->num2;
+
+
     $sumaDivisores = function($n) {
         $suma = 0;
         for ($i = 1; $i <= $n / 2; $i++) {
@@ -94,10 +193,12 @@ public function sonAmigos($num1, $num2)
     $suma2 = $sumaDivisores($num2);
 
     if ($suma1 == $num2 && $suma2 == $num1) {
-        return "Los números $num1 y $num2 son amigos.";
+        $resultado = "Los números $num1 y $num2 son amigos.";
     } else {
-        return "Los números $num1 y $num2 no son amigos.";
+        $resultado = "Los números $num1 y $num2 no son amigos.";
     }
+
+    return $resultado;
 }
 
 
