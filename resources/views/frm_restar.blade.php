@@ -27,7 +27,7 @@
 <br>
 <br>
 
-<button type="submit">restar:</button>
+<button type="submit">restar</button>
 </form>
 
 

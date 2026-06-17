@@ -18,14 +18,15 @@ Route::get('/', function () {
     return view('welcome');
 });
  
-Route::get('/frm_sumar',[OperacionesController::class,'frm_sumar']);
-Route::post('/sumar',[OperacionesController::class,'sumar'])->name('sumar.store');
+Route::get('/frm_sumar', [OperacionesController::class, 'frm_sumar']);
+Route::post('/sumar', [OperacionesController::class, 'sumar'])->name('sumar.store');
+
 
 Route::get('/frm_restar',[OperacionesController::class,'frm_restar']);
 Route::post('/restar',[OperacionesController::class,'restar'])->name('restar.store');
 
 Route::get('/frm_multiplicar',[OperacionesController::class,'frm_multiplicar']);
-Route::post('/multiplicar',[OperacionesController::class,'restar'])->name('multiplicar.store');
+Route::post('/multiplicar',[OperacionesController::class,'multiplicar'])->name('multiplicar.store');
 
 Route::get('/frm_dividir',[OperacionesController::class,'frm_dividir']);
 Route::post('/dividir',[OperacionesController::class,'dividir'])->name('dividir.store');
